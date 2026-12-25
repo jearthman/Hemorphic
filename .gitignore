@@ -1,0 +1,17 @@
+# Node / Style Dictionary
+node_modules/
+npm-debug.log*
+
+# SwiftPM / Xcode
+.build/
+.swiftpm/
+*.xcodeproj
+DerivedData/
+
+# Blood
+.blood/
+blood/clay3d/target/
+*.o
+
+# macOS
+.DS_Store

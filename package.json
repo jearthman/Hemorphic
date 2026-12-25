@@ -1,0 +1,19 @@
+{
+  "name": "hemorphic",
+  "version": "1.0.0",
+  "description": "Pastel Claymorphism design tokens (W3C DTCG + Style Dictionary v4), SwiftUI component library, CSS tokens, and Blood 3D PBR lighting shaders.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:tokens": "node style-dictionary.config.mjs",
+    "verify:tokens": "node style-dictionary.config.mjs --check"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.4.0"
+  },
+  "exports": {
+    "./css/tokens.css": "./dist/css/tokens.css",
+    "./css/hemorphic.css": "./dist/css/hemorphic.css",
+    "./tokens.json": "./dist/json/tokens.flat.json"
+  }
+}

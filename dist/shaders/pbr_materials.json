@@ -1,0 +1,151 @@
+{
+  "generator": "blood-hemorphic_clay",
+  "cpuLightingVerified": true,
+  "grainReferenceSample": -0.27754253,
+  "materials": [
+    {
+      "slug": "neutral-day",
+      "label": "Hemorphic neutral (day)",
+      "albedoLinear": [0.8444318, 0.82139003, 0.77089965],
+      "linearLuminance": 0.8226433,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.14,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "sand-day",
+      "label": "Hemorphic sand (day)",
+      "albedoLinear": [0.8444318, 0.8005942, 0.7082121],
+      "linearLuminance": 0.8032441,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.14,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "peach-day",
+      "label": "Hemorphic peach (day)",
+      "albedoLinear": [0.8444318, 0.7490571, 0.68058324],
+      "linearLuminance": 0.76439,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.14,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "sage-day",
+      "label": "Hemorphic sage (day)",
+      "albedoLinear": [0.7082121, 0.8005942, 0.7490571],
+      "linearLuminance": 0.77723277,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.14,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "lavender-day",
+      "label": "Hemorphic lavender (day)",
+      "albedoLinear": [0.7562973, 0.72050196, 0.8290293],
+      "linearLuminance": 0.7359477,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.14,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "coral-day",
+      "label": "Hemorphic coral (day)",
+      "albedoLinear": [0.83670986, 0.73469865, 0.7418576],
+      "linearLuminance": 0.7569031,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.14,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "neutral-night",
+      "label": "Hemorphic neutral (night)",
+      "albedoLinear": [0.027410027, 0.022457493, 0.034126442],
+      "linearLuminance": 0.0243529,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.12,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "sand-night",
+      "label": "Hemorphic sand (night)",
+      "albedoLinear": [0.034126442, 0.027410027, 0.025359903],
+      "linearLuminance": 0.028689919,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.12,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "peach-night",
+      "label": "Hemorphic peach (night)",
+      "albedoLinear": [0.04272767, 0.025359903, 0.022457493],
+      "linearLuminance": 0.028842736,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.12,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "sage-night",
+      "label": "Hemorphic sage (night)",
+      "albedoLinear": [0.01997593, 0.03624853, 0.031792127],
+      "linearLuminance": 0.032467224,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.12,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "lavender-night",
+      "label": "Hemorphic lavender (night)",
+      "albedoLinear": [0.030661004, 0.02436955, 0.0469163],
+      "linearLuminance": 0.027334988,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.12,
+      "textureStrength": 0.022,
+      "physical": true
+    },
+    {
+      "slug": "coral-night",
+      "label": "Hemorphic coral (night)",
+      "albedoLinear": [0.0374948, 0.018276736, 0.020858727],
+      "linearLuminance": 0.022548918,
+      "roughness": 0.72,
+      "diffuseRoughness": 0.68,
+      "subsurface": 0.26,
+      "specularWeight": 0.12,
+      "textureStrength": 0.022,
+      "physical": true
+    }
+  ]
+}

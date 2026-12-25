@@ -1,0 +1,10 @@
+Package {
+    name: "hemorphic_clay"
+    entry: "hemorphic_clay.main"
+    deps: [
+        Dep { name: "materials", source: .Blood }
+        Dep { name: "shader", source: .Blood }
+        Dep { name: "color", source: .Blood }
+        Dep { name: "noise", source: .Blood }
+    ]
+}

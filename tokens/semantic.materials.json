@@ -1,0 +1,105 @@
+{
+  "clay": {
+    "material": {
+      "$description": "5-layer optical ClayMaterial definitions (flat matte fill + dual inner shadows + dual outer float shadows) plus recessed inset well optics.",
+      "day": {
+        "neutral": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.95)" },
+          "innerShade": { "$type": "color", "$value": "rgba(184, 163, 140, 0.32)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(158, 138, 115, 0.22)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(148, 128, 107, 0.14)" }
+        },
+        "sand": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.ramp.sand.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.95)" },
+          "innerShade": { "$type": "color", "$value": "rgba(199, 171, 128, 0.34)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(176, 148, 107, 0.24)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(158, 133, 97, 0.14)" }
+        },
+        "peach": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.ramp.peach.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.96)" },
+          "innerShade": { "$type": "color", "$value": "rgba(222, 153, 115, 0.34)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(209, 133, 97, 0.24)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(194, 122, 89, 0.14)" }
+        },
+        "sage": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.ramp.sage.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.96)" },
+          "innerShade": { "$type": "color", "$value": "rgba(115, 186, 158, 0.34)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(92, 166, 138, 0.23)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(82, 148, 122, 0.14)" }
+        },
+        "lavender": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.ramp.lavender.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.96)" },
+          "innerShade": { "$type": "color", "$value": "rgba(153, 130, 201, 0.34)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(133, 112, 186, 0.23)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(122, 102, 173, 0.14)" }
+        },
+        "coral": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.ramp.coral.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.96)" },
+          "innerShade": { "$type": "color", "$value": "rgba(210, 128, 128, 0.32)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(196, 108, 108, 0.22)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(180, 96, 96, 0.14)" }
+        },
+        "inset": {
+          "fill": { "$type": "color", "$value": "{clay.color.day.surfaceInset}" },
+          "topRimShadow": { "$type": "color", "$value": "rgba(163, 143, 120, 0.34)" },
+          "bottomCatchLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.88)" }
+        }
+      },
+      "night": {
+        "neutral": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.14)" },
+          "innerShade": { "$type": "color", "$value": "rgba(0, 0, 0, 0.52)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.42)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.26)" }
+        },
+        "sand": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.ramp.sand.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 242, 224, 0.13)" },
+          "innerShade": { "$type": "color", "$value": "rgba(0, 0, 0, 0.54)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.44)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.26)" }
+        },
+        "peach": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.ramp.peach.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 219, 199, 0.16)" },
+          "innerShade": { "$type": "color", "$value": "rgba(20, 10, 8, 0.62)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.46)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.28)" }
+        },
+        "sage": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.ramp.sage.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(204, 255, 235, 0.16)" },
+          "innerShade": { "$type": "color", "$value": "rgba(8, 20, 18, 0.62)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.46)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.28)" }
+        },
+        "lavender": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.ramp.lavender.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(230, 217, 255, 0.16)" },
+          "innerShade": { "$type": "color", "$value": "rgba(13, 8, 23, 0.62)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.46)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.28)" }
+        },
+        "coral": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.ramp.coral.surface}" },
+          "innerLight": { "$type": "color", "$value": "rgba(255, 212, 212, 0.15)" },
+          "innerShade": { "$type": "color", "$value": "rgba(22, 7, 8, 0.62)" },
+          "ambientShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.46)" },
+          "contactShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.28)" }
+        },
+        "inset": {
+          "fill": { "$type": "color", "$value": "{clay.color.night.surfaceInset}" },
+          "topRimShadow": { "$type": "color", "$value": "rgba(0, 0, 0, 0.62)" },
+          "bottomCatchLight": { "$type": "color", "$value": "rgba(255, 255, 255, 0.10)" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+namespace hemorphic_clay
+
+/// Semantic pastel clay tones generalized from GutLog's claymorphism palette.
+@derive(Copy, Eq, Show)
+pub enum ClayTone {
+    Neutral
+    Sand
+    Peach
+    Sage
+    Lavender
+    Coral
+}
+
+/// Day (oatmeal-cream light) and Night (velvety cocoa-plum dark) theme polarity.
+@derive(Copy, Eq, Show)
+pub enum ClayScheme {
+    Day
+    Night
+}
+
+pub fn all_tones() -> Vec<ClayTone> {
+    [.Neutral, .Sand, .Peach, .Sage, .Lavender, .Coral]
+}
+
+pub fn tone_slug(tone: ClayTone) -> str {
+    match (tone) {
+        .Neutral => "neutral"
+        .Sand => "sand"
+        .Peach => "peach"
+        .Sage => "sage"
+        .Lavender => "lavender"
+        .Coral => "coral"
+    }
+}
+
+pub fn scheme_slug(scheme: ClayScheme) -> str {
+    match (scheme) {
+        .Day => "day"
+        .Night => "night"
+    }
+}
+
+/// Canonical sRGB [0..1] surface fill for each (ClayTone, ClayScheme), matching `tokens/primitives.colors.json`.
+pub fn srgb_surface(tone: ClayTone, scheme: ClayScheme) -> color.Rgb {
+    match (scheme) {
+        .Day => match (tone) {
+            .Neutral => color.Rgb.new(0.992, 0.980, 0.953)
+            .Sand => color.Rgb.new(0.992, 0.969, 0.918)
+            .Peach => color.Rgb.new(0.992, 0.941, 0.902)
+            .Sage => color.Rgb.new(0.918, 0.969, 0.941)
+            .Lavender => color.Rgb.new(0.945, 0.925, 0.984)
+            .Coral => color.Rgb.new(0.988, 0.933, 0.937)
+        }
+        .Night => match (tone) {
+            .Neutral => color.Rgb.new(0.196, 0.176, 0.220)
+            .Sand => color.Rgb.new(0.220, 0.196, 0.188)
+            .Peach => color.Rgb.new(0.247, 0.188, 0.176)
+            .Sage => color.Rgb.new(0.165, 0.227, 0.212)
+            .Lavender => color.Rgb.new(0.208, 0.184, 0.259)
+            .Coral => color.Rgb.new(0.231, 0.157, 0.169)
+        }
+    }
+}
+
+/// Calibrated OpenPBR `materials.MatSpec` for matte pastel stoneware clay.
+/// Uses linear-space albedo decoded from sRGB, powdery Oren-Nayar diffuse roughness,
+/// warm subsurface scattering radii, and subtle ceramic micro-grain.
+pub fn clay_mat_spec(tone: ClayTone, scheme: ClayScheme) -> materials.MatSpec {
+    let srgb = srgb_surface(tone, scheme)
+    let lin = color.Transfer.Srgb.decode_rgb(srgb)
+    // Calibrate into OpenPBR dielectric energy-conservation range [0.008, 0.88]
+    // so bright pastel clay catches key highlights without clipping to flat white.
+    let albedo_r = std.num.clamp(lin.r * 0.86, 0.01, 0.88)
+    let albedo_g = std.num.clamp(lin.g * 0.86, 0.01, 0.88)
+    let albedo_b = std.num.clamp(lin.b * 0.86, 0.01, 0.88)
+    let is_dark = scheme == .Night
+
+    // Subsurface scattering tint warms curved rims softly without neon plastic sheen.
+    let sss_r: f32 = if (is_dark) { 0.0028 } else { 0.0042 }
+    let sss_g: f32 = if (is_dark) { 0.0022 } else { 0.0034 }
+    let sss_b: f32 = if (is_dark) { 0.0019 } else { 0.0029 }
+
+    let slug = "${tone_slug(tone)}-${scheme_slug(scheme)}"
+    let label = "Hemorphic ${tone_slug(tone)} (${scheme_slug(scheme)})"
+
+    materials.MatSpec {
+        slug: slug
+        label: label
+        family: "hemorphic-clay"
+        albedo: materials.Rgb { r: albedo_r, g: albedo_g, b: albedo_b }
+        metallic: 0.0
+        roughness: 0.72
+        diffuse_roughness: 0.68
+        base_ior: 1.48
+        specular_weight: if (is_dark) { 0.12 } else { 0.14 }
+        specular_tint: materials.Rgb { r: 1.0, g: 0.98, b: 0.95 }
+        anisotropy: 0.0
+        coat_weight: 0.0
+        coat_roughness: 0.45
+        coat_ior: 1.45
+        coat_normal_strength: 0.0
+        fuzz_weight: 0.08
+        fuzz_roughness: 0.78
+        fuzz_color: materials.Rgb { r: 1.0, g: 0.97, b: 0.93 }
+        subsurface: 0.26
+        subsurface_radius_m: materials.Rgb { r: sss_r, g: sss_g, b: sss_b }
+        transmission: 0.0
+        sigma_a_inv_m: materials.Rgb { r: 0.0, g: 0.0, b: 0.0 }
+        grain: materials.GrainTag.Standard
+        texture_strength: 0.022
+        pitch_m: 0.0012
+        tile_x_m: 0.12
+        tile_y_m: 0.12
+        height_scale_m: 0.00035
+        recipe: materials.RecipeId.PlasterLime
+    }
+}
+
+/// Deterministic tactile stoneware micro-grain sampler using Blood's fractal noise.
+pub fn sample_clay_grain(x: f32, y: f32, seed: u32) -> f32 {
+    let n = noise.Noise { seed: seed }
+    let spec = noise.Fractal {
+        basis: noise.Basis.Perlin
+        kind: noise.Sum.Fbm
+        octaves: 3u32
+        lacunarity: 2.1
+        gain: 0.48
+    }
+    let s = n.fractal2(x, y, spec)
+    s.value
+}
+
+/// Relative linear luminance for contrast / Day-vs-Night sanity verification.
+pub fn linear_luminance(c: materials.Rgb) -> f32 {
+    0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+}

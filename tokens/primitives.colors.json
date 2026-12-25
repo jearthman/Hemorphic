@@ -1,0 +1,93 @@
+{
+  "clay": {
+    "color": {
+      "$description": "Hemorphic pastel claymorphism primitive color tokens — Day (warm oatmeal-cream) and Night (velvety cocoa-plum, never pure #000000).",
+      "day": {
+        "canvasTop": { "$type": "color", "$value": "#F5EFE4", "$description": "Warm oatmeal-cream canvas top-leading stop" },
+        "canvasBottom": { "$type": "color", "$value": "#EDE4D5", "$description": "Warm linen-oatmeal canvas bottom-trailing stop" },
+        "surface": { "$type": "color", "$value": "#FDFAF3", "$description": "Raised neutral cream clay surface" },
+        "surfaceInset": { "$type": "color", "$value": "#EEE6D9", "$description": "Recessed matte clay well surface" },
+        "inkPrimary": { "$type": "color", "$value": "#3B312B", "$description": "Warm cocoa primary ink (WCAG AAA on cream)" },
+        "inkSecondary": { "$type": "color", "$value": "#7A6E65", "$description": "Muted warm taupe secondary ink" },
+        "inkTertiary": { "$type": "color", "$value": "#A2968C", "$description": "Subtle warm stone tertiary ink" },
+        "ramp": {
+          "sand": {
+            "surface": { "$type": "color", "$value": "#FDF7EA" },
+            "badge": { "$type": "color", "$value": "#F1E4CA" },
+            "accent": { "$type": "color", "$value": "#8E6E48" }
+          },
+          "peach": {
+            "surface": { "$type": "color", "$value": "#FDF0E6" },
+            "badge": { "$type": "color", "$value": "#F9D9C4" },
+            "accent": { "$type": "color", "$value": "#E2865F" }
+          },
+          "sage": {
+            "surface": { "$type": "color", "$value": "#EAF7F0" },
+            "badge": { "$type": "color", "$value": "#CBEADB" },
+            "accent": { "$type": "color", "$value": "#5FAD93" }
+          },
+          "lavender": {
+            "surface": { "$type": "color", "$value": "#F1ECFB" },
+            "badge": { "$type": "color", "$value": "#DCD1F3" },
+            "accent": { "$type": "color", "$value": "#947EC7" }
+          },
+          "coral": {
+            "surface": { "$type": "color", "$value": "#FCEEEF" },
+            "badge": { "$type": "color", "$value": "#F7D6D8" },
+            "accent": { "$type": "color", "$value": "#D25D5D" }
+          }
+        },
+        "status": {
+          "success": { "$type": "color", "$value": "#6BBD8F" },
+          "info": { "$type": "color", "$value": "#73B8B3" },
+          "warning": { "$type": "color", "$value": "#E6A65C" },
+          "error": { "$type": "color", "$value": "#E07373" },
+          "idle": { "$type": "color", "$value": "#A2968C" }
+        }
+      },
+      "night": {
+        "canvasTop": { "$type": "color", "$value": "#242028", "$description": "Velvety cocoa-plum canvas top-leading stop" },
+        "canvasBottom": { "$type": "color", "$value": "#1B181F", "$description": "Deep cocoa-plum canvas bottom-trailing stop" },
+        "surface": { "$type": "color", "$value": "#322D38", "$description": "Raised muted velvet plum-charcoal clay surface" },
+        "surfaceInset": { "$type": "color", "$value": "#25212A", "$description": "Recessed cocoa-plum clay well surface" },
+        "inkPrimary": { "$type": "color", "$value": "#F6F0E7", "$description": "Luminous warm cream primary ink" },
+        "inkSecondary": { "$type": "color", "$value": "#B8AEA5", "$description": "Soft parchment secondary ink" },
+        "inkTertiary": { "$type": "color", "$value": "#867D77", "$description": "Muted cocoa-ash tertiary ink" },
+        "ramp": {
+          "sand": {
+            "surface": { "$type": "color", "$value": "#383230" },
+            "badge": { "$type": "color", "$value": "#4B423D" },
+            "accent": { "$type": "color", "$value": "#EFDAB7" }
+          },
+          "peach": {
+            "surface": { "$type": "color", "$value": "#3F302D" },
+            "badge": { "$type": "color", "$value": "#584038" },
+            "accent": { "$type": "color", "$value": "#EA9C7B" }
+          },
+          "sage": {
+            "surface": { "$type": "color", "$value": "#2A3A36" },
+            "badge": { "$type": "color", "$value": "#38524B" },
+            "accent": { "$type": "color", "$value": "#81CAB2" }
+          },
+          "lavender": {
+            "surface": { "$type": "color", "$value": "#352F42" },
+            "badge": { "$type": "color", "$value": "#49405F" },
+            "accent": { "$type": "color", "$value": "#B5A0E2" }
+          },
+          "coral": {
+            "surface": { "$type": "color", "$value": "#3B282B" },
+            "badge": { "$type": "color", "$value": "#53353A" },
+            "accent": { "$type": "color", "$value": "#EB7E7E" }
+          }
+        },
+        "status": {
+          "success": { "$type": "color", "$value": "#79CA9C" },
+          "info": { "$type": "color", "$value": "#7FC6C1" },
+          "warning": { "$type": "color", "$value": "#EEB26B" },
+          "error": { "$type": "color", "$value": "#EB7E7E" },
+          "idle": { "$type": "color", "$value": "#867D77" }
+        }
+      }
+    }
+  }
+}

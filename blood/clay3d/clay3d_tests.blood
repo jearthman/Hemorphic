@@ -1,0 +1,66 @@
+namespace hemorphic_clay
+
+priv fn pixel_luma(rgba: [u8], w: u64, x: u64, y: u64) -> f32 {
+    let idx = (y * w + x) * 4u64
+    let r = rgba[idx].to_f32() / 255.0
+    let g = rgba[idx + 1u64].to_f32() / 255.0
+    let b = rgba[idx + 2u64].to_f32() / 255.0
+    0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+test "all clay materials are physical and day is brighter than night" {
+    for tone in all_tones() {
+        let day = clay_mat_spec(tone, .Day)
+        let night = clay_mat_spec(tone, .Night)
+        assert(day.is_physical())
+        assert(night.is_physical())
+        let day_luma = linear_luminance(day.albedo)
+        let night_luma = linear_luminance(night.albedo)
+        assert(day_luma > night_luma)
+        // Night mode is velvety cocoa-plum, never pure #000000.
+        assert(night_luma > 0.01)
+    }
+}
+
+test "clay grain sampler is deterministic and bounded" {
+    let a = sample_clay_grain(12.5, 8.25, 42u32)
+    let b = sample_clay_grain(12.5, 8.25, 42u32)
+    assert(a == b)
+    assert(a >= -1.5 && a <= 1.5)
+}
+
+test "wgsl clay shader compiles to msl" {
+    let msl = compile_raw_msl()?
+    assert(msl.contains("shader_fs"))
+    assert(msl.contains("shader_fs_pm"))
+    assert(msl.contains("sizeof(Params) == 48"))
+}
+
+test "cpu rendered raised clay has top-left light and bottom-right shade" {
+    let w = 64u64
+    let h = 64u64
+    let rgba = render_clay_swatch_cpu(.Peach, .Day, w, h, 18.0, 0.28, false)?
+    assert(rgba.len() == w * h * 4u64)
+
+    // Raised dome: upper-left curved rim catches overhead key light; lower-right falls into shade.
+    let top_left = pixel_luma(rgba, w, 12u64, 12u64)
+    let bottom_right = pixel_luma(rgba, w, 52u64, 52u64)
+    let center_alpha = rgba[(32u64 * w + 32u64) * 4u64 + 3u64]
+    let corner_alpha = rgba[3u64]
+
+    assert(center_alpha == 255u8)
+    assert(corner_alpha == 0u8)
+    assert(top_left > bottom_right)
+}
+
+test "cpu rendered inset clay inverts lighting polarity" {
+    let w = 64u64
+    let h = 64u64
+    let rgba = render_clay_swatch_cpu(.Neutral, .Day, w, h, 18.0, 0.28, true)?
+    assert(rgba.len() == w * h * 4u64)
+
+    // Concave inset cavity: upper-left rim falls into shadow; lower-right catches bounce light.
+    let top_left = pixel_luma(rgba, w, 12u64, 12u64)
+    let bottom_right = pixel_luma(rgba, w, 52u64, 52u64)
+    assert(bottom_right > top_left)
+}

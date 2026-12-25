@@ -1,0 +1,19 @@
+{
+  "clay": {
+    "pbr": {
+      "$description": "Tier 2 physically-based 3D clay surface parameters shared between Blood clay3d (materials.MatSpec + WGSL/MSL SDF shader) and SwiftUI/Web 3D surfaces.",
+      "roughness": { "$type": "number", "$value": 0.72, "$description": "Matte velvety stoneware roughness (never glossy plastic)" },
+      "diffuseRoughness": { "$type": "number", "$value": 0.68, "$description": "Oren-Nayar powdery diffuse roughness for soft pastel wrap" },
+      "subsurface": { "$type": "number", "$value": 0.26, "$description": "Warm subsurface wrap around curved clay rims" },
+      "specularWeight": { "$type": "number", "$value": 0.14, "$description": "Restrained matte highlight weight" },
+      "grainStrength": { "$type": "number", "$value": 0.022, "$description": "Subtle ceramic micro-grain breaking up flat digital gradients" },
+      "bevelDepthHero": { "$type": "number", "$value": 0.24 },
+      "bevelDepthCard": { "$type": "number", "$value": 0.18 },
+      "bevelDepthPill": { "$type": "number", "$value": 0.30 },
+      "dayLightAzimuthDeg": { "$type": "number", "$value": 315, "$description": "Overhead top-left daylight direction" },
+      "dayLightElevationDeg": { "$type": "number", "$value": 52 },
+      "nightLightAzimuthDeg": { "$type": "number", "$value": 305, "$description": "Cozy angled lamp-light direction for Night mode" },
+      "nightLightElevationDeg": { "$type": "number", "$value": 44 }
+    }
+  }
+}

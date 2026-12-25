@@ -1,0 +1,51 @@
+{
+  "clay": {
+    "elevation": {
+      "$description": "Optical geometry for ClayElevation tiers (hero, card, pill) and recessed clayInset cavities.",
+      "hero": {
+        "innerLightRadius": { "$type": "dimension", "$value": "10px" },
+        "innerLightOffsetX": { "$type": "dimension", "$value": "4px" },
+        "innerLightOffsetY": { "$type": "dimension", "$value": "5px" },
+        "innerShadeRadius": { "$type": "dimension", "$value": "12px" },
+        "innerShadeOffsetX": { "$type": "dimension", "$value": "-5px" },
+        "innerShadeOffsetY": { "$type": "dimension", "$value": "-6px" },
+        "ambientRadius": { "$type": "dimension", "$value": "18px" },
+        "ambientOffsetY": { "$type": "dimension", "$value": "12px" },
+        "contactRadius": { "$type": "dimension", "$value": "4px" },
+        "contactOffsetY": { "$type": "dimension", "$value": "3px" }
+      },
+      "card": {
+        "innerLightRadius": { "$type": "dimension", "$value": "8px" },
+        "innerLightOffsetX": { "$type": "dimension", "$value": "3px" },
+        "innerLightOffsetY": { "$type": "dimension", "$value": "4px" },
+        "innerShadeRadius": { "$type": "dimension", "$value": "9px" },
+        "innerShadeOffsetX": { "$type": "dimension", "$value": "-4px" },
+        "innerShadeOffsetY": { "$type": "dimension", "$value": "-5px" },
+        "ambientRadius": { "$type": "dimension", "$value": "13px" },
+        "ambientOffsetY": { "$type": "dimension", "$value": "8px" },
+        "contactRadius": { "$type": "dimension", "$value": "3px" },
+        "contactOffsetY": { "$type": "dimension", "$value": "2px" }
+      },
+      "pill": {
+        "innerLightRadius": { "$type": "dimension", "$value": "5px" },
+        "innerLightOffsetX": { "$type": "dimension", "$value": "2px" },
+        "innerLightOffsetY": { "$type": "dimension", "$value": "2.5px" },
+        "innerShadeRadius": { "$type": "dimension", "$value": "6px" },
+        "innerShadeOffsetX": { "$type": "dimension", "$value": "-2.5px" },
+        "innerShadeOffsetY": { "$type": "dimension", "$value": "-3px" },
+        "ambientRadius": { "$type": "dimension", "$value": "8px" },
+        "ambientOffsetY": { "$type": "dimension", "$value": "5px" },
+        "contactRadius": { "$type": "dimension", "$value": "2px" },
+        "contactOffsetY": { "$type": "dimension", "$value": "1.5px" }
+      },
+      "inset": {
+        "topRimRadius": { "$type": "dimension", "$value": "7px" },
+        "topRimOffsetX": { "$type": "dimension", "$value": "3px" },
+        "topRimOffsetY": { "$type": "dimension", "$value": "4px" },
+        "bottomLightRadius": { "$type": "dimension", "$value": "6px" },
+        "bottomLightOffsetX": { "$type": "dimension", "$value": "-3px" },
+        "bottomLightOffsetY": { "$type": "dimension", "$value": "-4px" }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "clay": {
+    "radius": {
+      "$description": "Shape radii, spacing rhythm, component sizing, and rounded display typography tokens.",
+      "tile": { "$type": "dimension", "$value": "14px" },
+      "medallionSm": { "$type": "dimension", "$value": "15px" },
+      "selector": { "$type": "dimension", "$value": "16px" },
+      "medallion": { "$type": "dimension", "$value": "18px" },
+      "inset": { "$type": "dimension", "$value": "20px" },
+      "cardCompact": { "$type": "dimension", "$value": "22px" },
+      "cta": { "$type": "dimension", "$value": "24px" },
+      "card": { "$type": "dimension", "$value": "26px" },
+      "cardLarge": { "$type": "dimension", "$value": "28px" },
+      "hero": { "$type": "dimension", "$value": "30px" },
+      "pill": { "$type": "dimension", "$value": "9999px" }
+    },
+    "spacing": {
+      "xxs": { "$type": "dimension", "$value": "6px" },
+      "xs": { "$type": "dimension", "$value": "8px" },
+      "sm": { "$type": "dimension", "$value": "12px" },
+      "md": { "$type": "dimension", "$value": "16px" },
+      "lg": { "$type": "dimension", "$value": "20px" },
+      "xl": { "$type": "dimension", "$value": "24px" },
+      "xxl": { "$type": "dimension", "$value": "28px" }
+    },
+    "size": {
+      "medallionSm": { "$type": "dimension", "$value": "46px" },
+      "medallionMd": { "$type": "dimension", "$value": "52px" },
+      "medallionLg": { "$type": "dimension", "$value": "62px" },
+      "orbMd": { "$type": "dimension", "$value": "48px" },
+      "orbHero": { "$type": "dimension", "$value": "88px" },
+      "statusDot": { "$type": "dimension", "$value": "7px" }
+    },
+    "typography": {
+      "fontFamilyDisplay": { "$type": "fontFamily", "$value": "ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', system-ui, sans-serif" },
+      "fontFamilyBody": { "$type": "fontFamily", "$value": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif" },
+      "displaySize": { "$type": "dimension", "$value": "36px" },
+      "pageTitleSize": { "$type": "dimension", "$value": "32px" },
+      "eyebrowTracking": { "$type": "dimension", "$value": "0.8px" },
+      "captionTracking": { "$type": "dimension", "$value": "0.4px" }
+    }
+  }
+}

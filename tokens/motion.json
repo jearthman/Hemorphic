@@ -1,0 +1,19 @@
+{
+  "clay": {
+    "motion": {
+      "$description": "Squishy tactile clay press physics, interactive spring timing, and Day/Night schedule defaults.",
+      "pressScale": { "$type": "number", "$value": 0.962 },
+      "pressOffsetY": { "$type": "dimension", "$value": "2px" },
+      "pressSpringResponse": { "$type": "number", "$value": 0.24 },
+      "pressSpringDamping": { "$type": "number", "$value": 0.64 },
+      "selectionSpringResponse": { "$type": "number", "$value": 0.28 },
+      "selectionSpringDamping": { "$type": "number", "$value": 0.74 },
+      "themeTransitionDuration": { "$type": "duration", "$value": "350ms" }
+    },
+    "schedule": {
+      "dayStartHour": { "$type": "number", "$value": 6, "$description": "6:00 AM local hour when Day (Light) begins" },
+      "nightStartHour": { "$type": "number", "$value": 19, "$description": "7:00 PM (19:00) local hour when Night (Dark) begins" },
+      "pollIntervalSeconds": { "$type": "number", "$value": 60 }
+    }
+  }
+}

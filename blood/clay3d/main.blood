@@ -1,0 +1,104 @@
+namespace hemorphic_clay
+
+priv fn emit_materials_json(cpu_lighting_verified: bool) -> str {
+    let out = "{\n  \"generator\": \"blood-hemorphic_clay\",\n  \"cpuLightingVerified\": ${cpu_lighting_verified},\n  \"grainReferenceSample\": ${sample_clay_grain(12.5, 8.25, 42u32)},\n  \"materials\": [\n"
+    let tones = all_tones()
+    let schemes: Vec<ClayScheme> = [.Day, .Night]
+    let first = true
+    for s in schemes {
+        for t in tones {
+            let spec = clay_mat_spec(t, s)
+            let luma = linear_luminance(spec.albedo)
+            if (!first) {
+                out.push(",\n")
+            }
+            first = false
+            out.push("    {\n")
+            out.push("      \"slug\": \"${spec.slug}\",\n")
+            out.push("      \"label\": \"${spec.label}\",\n")
+            out.push("      \"albedoLinear\": [${spec.albedo.r}, ${spec.albedo.g}, ${spec.albedo.b}],\n")
+            out.push("      \"linearLuminance\": ${luma},\n")
+            out.push("      \"roughness\": ${spec.roughness},\n")
+            out.push("      \"diffuseRoughness\": ${spec.diffuse_roughness},\n")
+            out.push("      \"subsurface\": ${spec.subsurface},\n")
+            out.push("      \"specularWeight\": ${spec.specular_weight},\n")
+            out.push("      \"textureStrength\": ${spec.texture_strength},\n")
+            out.push("      \"physical\": ${spec.is_physical()}\n")
+            out.push("    }")
+        }
+    }
+    out.push("\n  ]\n}\n")
+    out
+}
+
+priv fn verify_cpu_lighting() -> bool {
+    let swatch = try {
+        render_clay_swatch_cpu(.Peach, .Day, 32u64, 32u64, 9.0, 0.28, false)?
+    } catch {
+        shader.Error { .. } => return false
+    }
+    let tl_idx = (6u64 * 32u64 + 6u64) * 4u64
+    let br_idx = (26u64 * 32u64 + 26u64) * 4u64
+    let tl = swatch[tl_idx].to_u64() + swatch[tl_idx + 1u64].to_u64() + swatch[tl_idx + 2u64].to_u64()
+    let br = swatch[br_idx].to_u64() + swatch[br_idx + 1u64].to_u64() + swatch[br_idx + 2u64].to_u64()
+    tl > br
+}
+
+priv fn emit_all(root: str) -> bool needs { std.sys.Fs, std.sys.Stdio } {
+    let shaders_dir = std.path.join(root, "dist/shaders")
+    let swift_gen_dir = std.path.join(root, "Sources/Hemorphic/Generated")
+
+    let dir_ok = try {
+        std.sys.Fs.make_dir_all(shaders_dir)?
+        std.sys.Fs.make_dir_all(swift_gen_dir)?
+        true
+    } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("error: failed creating output directories")
+            false
+        }
+    }
+    if (!dir_ok) { return false }
+
+    let msl = try {
+        compile_raw_msl()?
+    } catch {
+        shader.Error { msg, line } => {
+            std.sys.Stdio.eprintln("error: WGSL -> MSL compilation failed at line ${line}: ${msg}")
+            return false
+        }
+    }
+
+    let cpu_ok = verify_cpu_lighting()
+    if (!cpu_ok) {
+        std.sys.Stdio.eprintln("error: headless CPU 3D clay lighting sanity check failed")
+        return false
+    }
+
+    let wgsl_path = std.path.join(shaders_dir, "clay_surface.wgsl")
+    let raw_msl_path = std.path.join(shaders_dir, "clay_surface.raw.metal")
+    let pbr_json_path = std.path.join(shaders_dir, "pbr_materials.json")
+    let swift_metal_path = std.path.join(swift_gen_dir, "ClaySurface3D.metal")
+
+    try {
+        std.sys.write_text(wgsl_path, assembled_wgsl())?
+        std.sys.write_text(raw_msl_path, msl)?
+        std.sys.write_text(pbr_json_path, emit_materials_json(cpu_ok))?
+        std.sys.write_text(swift_metal_path, emit_swiftui_stitchable_metal())?
+        std.sys.Stdio.write_out(std.bytes.of_str("Emitted Hemorphic 3D clay shaders (WGSL, MSL 3.x, SwiftUI Metal, PBR JSON).\n"))?
+        true
+    } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("error: failed writing generated shader artifacts")
+            false
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let root = if (args.len() >= 2u64) { args[1u64] } else { "." }
+        if (emit_all(root)) { 0u8 } else { 1u8 }
+    }
+}
