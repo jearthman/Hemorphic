@@ -11,6 +11,10 @@ let package = Package(
         .library(
             name: "Hemorphic",
             targets: ["Hemorphic"]
+        ),
+        .executable(
+            name: "HemorphicPlayground",
+            targets: ["HemorphicPlayground"]
         )
     ],
     targets: [
@@ -19,6 +23,11 @@ let package = Package(
             resources: [
                 .copy("Generated/ClaySurface3D.metal")
             ]
+        ),
+        .executableTarget(
+            name: "HemorphicPlayground",
+            dependencies: ["Hemorphic"],
+            path: "examples/MacPlayground"
         ),
         .testTarget(
             name: "HemorphicTests",

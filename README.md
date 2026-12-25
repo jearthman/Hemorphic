@@ -23,6 +23,23 @@ Originally extracted and generalized from the tactile Day/Night pastel Claymorph
 
 ---
 
+## Try It Interactively on macOS
+
+Poke around every component, Day/Night/Auto-Time switching, token swatch, and the Blood 3D SDF lighting lab right on your MacBook — no Xcode project setup required:
+
+```sh
+# 1. Native macOS SwiftUI Playground (Showcase, 3D Lighting Lab, Components, Tokens)
+./scripts/playground.sh
+
+# 2. Browser CSS + WebGL 3D SDF Light-Orbit Specimen
+./scripts/playground.sh web
+
+# 3. Open both side-by-side
+./scripts/playground.sh all
+```
+
+---
+
 ## Quick Start
 
 ### SwiftUI (Swift Package Manager)
