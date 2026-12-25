@@ -273,18 +273,19 @@ fn shade(uv: vec2f, px: vec2f) -> vec4f {
   let r = clamp(params.corner_radius, 1.0, min_dim * 0.5);
 
   let d = sd_rounded_box(p, half_size, r);
-  if (d > 1.5) {
+  let aa = 0.6 / max(frame.dpr, 1.0);
+  if (d > aa + 0.5) {
     return vec4f(0.0, 0.0, 0.0, 0.0);
   }
 
-  let eps = 0.75;
+  let eps = 0.5;
   let gx = sd_rounded_box(p + vec2f(eps, 0.0), half_size, r) - sd_rounded_box(p - vec2f(eps, 0.0), half_size, r);
   let gy = sd_rounded_box(p + vec2f(0.0, eps), half_size, r) - sd_rounded_box(p - vec2f(0.0, eps), half_size, r);
   let grad_len = max(length(vec2f(gx, gy)), 0.0001);
   let grad = vec2f(gx, gy) / grad_len;
 
   let bevel_px = max(min_dim * clamp(params.bevel_depth, 0.05, 0.48), 6.0);
-  let edge_t = clamp((-d) / bevel_px, 0.0, 1.0);
+  let edge_t = clamp((-min(d, 0.0)) / bevel_px, 0.0, 1.0);
   let dome_slope = (1.0 - edge_t) * (1.0 - edge_t);
   let polarity = select(1.0, -1.0, params.inset_mode > 0.5);
 
@@ -352,7 +353,7 @@ fn shade(uv: vec2f, px: vec2f) -> vec4f {
   let lit_linear = (albedo * (hemi * amb_weight + vec3f(diffuse * key_weight)) + sss_glow + spec_col) * cavity_ao + vec3f(grain_val);
 
   let out_rgb = clamp(linear_to_srgb(lit_linear), vec3f(0.0), vec3f(1.0));
-  let alpha = 1.0 - smoothstep(-0.75, 0.75, d);
+  let alpha = 1.0 - smoothstep(-aa, aa, d);
   return vec4f(out_rgb, alpha);
 }
 // shader entry points: a fullscreen triangle, straight-alpha (shader_fs) and premultiplied
