@@ -29,8 +29,11 @@
   --clay-size-orb-md: 48px;
   --clay-size-orb-hero: 88px;
   --clay-size-status-dot: 7px;
-  --clay-font-display: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', system-ui, sans-serif;
-  --clay-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --clay-font-display: 'Fraunces', Georgia, serif;
+  --clay-font-body: 'Figtree', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --clay-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --clay-display-softness: 55;
+  --clay-display-wonk: 0;
   --clay-display-size: 36px;
   --clay-page-title-size: 32px;
   --clay-eyebrow-tracking: 0.8px;

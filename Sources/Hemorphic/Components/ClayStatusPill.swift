@@ -26,7 +26,7 @@ public struct ClayStatusPill: View {
                 .frame(width: ClayTokens.Size.statusDot, height: ClayTokens.Size.statusDot)
 
             Text(text)
-                .font(.caption.weight(.semibold))
+                .font(ClayTypography.caption(weight: 600))
                 .foregroundStyle(palette.inkSecondary)
         }
         .padding(.horizontal, 12)

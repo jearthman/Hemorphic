@@ -37,7 +37,7 @@ public struct ClayScaleSelector: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(title)
-                    .font(.caption.weight(.bold))
+                    .font(ClayTypography.caption(weight: 700))
                     .foregroundStyle(palette.inkSecondary)
 
                 Spacer()
@@ -45,11 +45,11 @@ public struct ClayScaleSelector: View {
                 if let selection {
                     let formatted = valueLabel?(selection) ?? "\(selection)/\(range.upperBound)"
                     Text(formatted)
-                        .font(.caption.weight(.bold))
+                        .font(ClayTypography.caption(weight: 700))
                         .foregroundStyle(accent)
                 } else {
                     Text(placeholder)
-                        .font(.caption)
+                        .font(ClayTypography.caption(weight: 500))
                         .foregroundStyle(palette.inkTertiary)
                 }
             }
@@ -68,7 +68,7 @@ public struct ClayScaleSelector: View {
                         }
                     } label: {
                         Text("\(value)")
-                            .font(.subheadline.weight(.bold))
+                            .font(ClayTypography.subheadline(weight: 700))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, count > 5 ? 11 : 12)
                             .foregroundStyle(active ? .white : palette.inkPrimary)

@@ -1,7 +1,7 @@
 {
   "clay": {
     "radius": {
-      "$description": "Shape radii, spacing rhythm, component sizing, and rounded display typography tokens.",
+      "$description": "Shape radii, spacing rhythm, component sizing, and Fraunces + Figtree + JetBrains Mono typography tokens.",
       "tile": { "$type": "dimension", "$value": "14px" },
       "medallionSm": { "$type": "dimension", "$value": "15px" },
       "selector": { "$type": "dimension", "$value": "16px" },
@@ -32,8 +32,11 @@
       "statusDot": { "$type": "dimension", "$value": "7px" }
     },
     "typography": {
-      "fontFamilyDisplay": { "$type": "fontFamily", "$value": "ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', system-ui, sans-serif" },
-      "fontFamilyBody": { "$type": "fontFamily", "$value": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif" },
+      "fontFamilyDisplay": { "$type": "fontFamily", "$value": "'Fraunces', Georgia, serif" },
+      "fontFamilyBody": { "$type": "fontFamily", "$value": "'Figtree', -apple-system, BlinkMacSystemFont, system-ui, sans-serif" },
+      "fontFamilyMono": { "$type": "fontFamily", "$value": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" },
+      "displaySoftness": { "$type": "number", "$value": 55, "$description": "Fraunces SOFT variable axis (0–100) for pillowy ceramic serif curves" },
+      "displayWonk": { "$type": "number", "$value": 0, "$description": "Fraunces WONK variable axis kept steady at 0 for calm UI rhythm" },
       "displaySize": { "$type": "dimension", "$value": "36px" },
       "pageTitleSize": { "$type": "dimension", "$value": "32px" },
       "eyebrowTracking": { "$type": "dimension", "$value": "0.8px" },

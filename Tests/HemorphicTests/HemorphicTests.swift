@@ -1,3 +1,4 @@
+import CoreText
 import Foundation
 import SwiftUI
 import Testing
@@ -106,5 +107,22 @@ struct HemorphicTests {
         #expect(dayLight.subsurface == ClayTokens.PBR.subsurface)
         #expect(dayLight.grainStrength == ClayTokens.PBR.grainStrength)
         #expect(dayLight.elevationRadians > nightLight.elevationRadians)
+    }
+
+    @Test("Bundled SIL OFL Fraunces, Figtree, and JetBrains Mono fonts register and resolve")
+    func bundledTypographyResolves() {
+        #expect(ClayTypography.bundledFontURL(named: "Fraunces-Variable") != nil)
+        #expect(ClayTypography.bundledFontURL(named: "Figtree-Variable") != nil)
+        #expect(ClayTypography.bundledFontURL(named: "JetBrainsMono-Variable") != nil)
+
+        ClayTypography.registerFonts()
+
+        let fraunces = ClayTypography.frauncesCTFont(size: 36, weight: 700, softness: 55)
+        let figtree = ClayTypography.variableCTFont(family: ClayTokens.Typography.bodyFontFamily, size: 16, weight: 500)
+        let jbMono = ClayTypography.variableCTFont(family: ClayTokens.Typography.monoFontFamily, size: 14, weight: 600)
+
+        #expect(CTFontCopyFamilyName(fraunces) as String == "Fraunces")
+        #expect(CTFontCopyFamilyName(figtree) as String == "Figtree")
+        #expect(CTFontCopyFamilyName(jbMono) as String == "JetBrains Mono")
     }
 }

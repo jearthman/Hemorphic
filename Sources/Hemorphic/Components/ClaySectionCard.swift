@@ -27,7 +27,7 @@ public struct ClaySectionCard<Content: View>: View {
         let palette = ClayPalette(scheme: colorScheme)
         VStack(alignment: .leading, spacing: 10) {
             Text(title.uppercased())
-                .font(.caption.weight(.bold))
+                .font(ClayTypography.eyebrow())
                 .tracking(ClayTokens.Typography.eyebrowTracking)
                 .foregroundStyle(palette.inkSecondary)
                 .padding(.leading, 6)

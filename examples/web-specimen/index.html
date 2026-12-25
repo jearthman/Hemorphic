@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hemorphic — Pastel Claymorphism & Blood 3D Lighting Specimen</title>
+  <link rel="stylesheet" href="../../dist/css/fonts.css" />
   <link rel="stylesheet" href="../../dist/css/tokens.css" />
   <link rel="stylesheet" href="../../dist/css/hemorphic.css" />
   <style>
@@ -78,7 +79,9 @@
     .hero-card h3 {
       margin: 0;
       font-family: var(--clay-font-display);
-      font-size: 1.1rem;
+      font-variation-settings: "SOFT" var(--clay-display-softness), "WONK" var(--clay-display-wonk);
+      font-weight: 700;
+      font-size: 1.15rem;
       color: var(--clay-ink-primary);
     }
     .hero-card p {

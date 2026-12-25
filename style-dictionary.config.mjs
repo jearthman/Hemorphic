@@ -238,6 +238,11 @@ ${emitElevation('pill')}
     }
 
     public enum Typography {
+        public static let displayFontFamily: String = "Fraunces"
+        public static let bodyFontFamily: String = "Figtree"
+        public static let monoFontFamily: String = "JetBrains Mono"
+        public static let displaySoftness: CGFloat = ${fmtFloat(val('clay.typography.displaySoftness'))}
+        public static let displayWonk: CGFloat = ${fmtFloat(val('clay.typography.displayWonk'))}
         public static let displaySize: CGFloat = ${fmtFloat(parseDim(val('clay.typography.displaySize')))}
         public static let pageTitleSize: CGFloat = ${fmtFloat(parseDim(val('clay.typography.pageTitleSize')))}
         public static let eyebrowTracking: CGFloat = ${fmtFloat(parseDim(val('clay.typography.eyebrowTracking')))}
@@ -358,6 +363,9 @@ StyleDictionary.registerFormat({
       }
       lines.push(`  --clay-font-display: ${val('clay.typography.fontFamilyDisplay')};`);
       lines.push(`  --clay-font-body: ${val('clay.typography.fontFamilyBody')};`);
+      lines.push(`  --clay-font-mono: ${val('clay.typography.fontFamilyMono')};`);
+      lines.push(`  --clay-display-softness: ${val('clay.typography.displaySoftness')};`);
+      lines.push(`  --clay-display-wonk: ${val('clay.typography.displayWonk')};`);
       lines.push(`  --clay-display-size: ${val('clay.typography.displaySize')};`);
       lines.push(`  --clay-page-title-size: ${val('clay.typography.pageTitleSize')};`);
       lines.push(`  --clay-eyebrow-tracking: ${val('clay.typography.eyebrowTracking')};`);

@@ -21,7 +21,8 @@ let package = Package(
         .target(
             name: "Hemorphic",
             resources: [
-                .copy("Generated/ClaySurface3D.metal")
+                .copy("Generated/ClaySurface3D.metal"),
+                .process("Resources/Fonts")
             ]
         ),
         .executableTarget(

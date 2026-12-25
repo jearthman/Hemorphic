@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hemorphic — Typography &amp; Font Pairing Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Figtree:wght@400..700&family=Fraunces:opsz,SOFT,wght@9..144,0..100,500..800&family=JetBrains+Mono:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400..700&family=Nunito:wght@600..800&family=Onest:wght@400..700&family=Plus+Jakarta+Sans:wght@500..800&family=Rubik:wght@400..800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../dist/css/tokens.css" />
+  <link rel="stylesheet" href="../../dist/css/hemorphic.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 34px 22px 64px;
+    }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 26px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    h1 {
+      margin: 6px 0 0;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      line-height: 1.05;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--clay-ink-secondary);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .chip-btn {
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--clay-ink-secondary);
+    }
+    .chip-btn.active {
+      background: var(--clay-ink-primary);
+      color: var(--clay-canvas-top);
+      box-shadow:
+        inset 2px 2.5px 5px rgba(255,255,255,0.28),
+        inset -2.5px -3px 6px rgba(0,0,0,0.28),
+        0 6px 12px rgba(0,0,0,0.18);
+    }
+    .custom-bar {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .custom-bar { grid-template-columns: 1fr; }
+    }
+    .custom-input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .pairings {
+      display: grid;
+      gap: 24px;
+    }
+    .pair-card {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+    .pair-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--clay-ink-tertiary) 22%, transparent);
+    }
+    .pair-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pair-badge {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .specimen-grid { grid-template-columns: 1fr; }
+    }
+    .preview-left {
+      display: grid;
+      gap: 14px;
+    }
+    .sample-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clay-ink-secondary);
+    }
+    .sample-title {
+      margin: 0;
+      font-size: 2.35rem;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--clay-ink-primary);
+    }
+    .sample-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--clay-ink-primary);
+    }
+    .sample-sub {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--clay-ink-secondary);
+    }
+    .preview-right {
+      display: grid;
+      gap: 12px;
+    }
+    .mini-hero {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mini-hero-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--clay-ink-primary);
+    }
+    .mini-hero-sub {
+      font-size: 0.8rem;
+      color: var(--clay-ink-secondary);
+      margin-top: 2px;
+    }
+    .mini-inset {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .mono-timer {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .tag-chip {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .fraunces-soft {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 55, "WONK" 0;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="clay-canvas">
+  <main class="shell">
+    <header>
+      <div>
+        <div class="clay-eyebrow">HEMORPHIC TYPOGRAPHY EXPLORATION · ALL SIL OFL VARIABLE FONTS</div>
+        <h1 class="clay-display">Font Pairing Specimen</h1>
+        <p class="subtitle">
+          Compare five open-source (SIL OFL) variable font pairings rendered live on authentic Hemorphic
+          oatmeal-cream Day and cocoa-plum Night clay surfaces.
+        </p>
+      </div>
+      <div class="controls">
+        <button class="clay-pill clay-press chip-btn active" id="btn-day">Day · Cream</button>
+        <button class="clay-pill clay-press chip-btn" id="btn-night">Night · Cocoa</button>
+      </div>
+    </header>
+
+    <div class="clay-card custom-bar">
+      <input id="input-title" class="clay-inset custom-input" value="Hemorphic" placeholder="Custom display title…" />
+      <input
+        id="input-body"
+        class="clay-inset custom-input"
+        value="Oatmeal with blueberries, honey, and black coffee. Felt calm and energized all morning."
+        placeholder="Custom body preview text…"
+      />
+      <span class="clay-eyebrow" style="white-space:nowrap;">Live text sync</span>
+    </div>
+
+    <section class="pairings" id="pairings"></section>
+  </main>
+
+  <script>
+    const PAIRINGS = [
+      {
+        id: 'fraunces-figtree',
+        rank: 'Option 1 · Artisanal Ceramic (Top Pick for Distinctiveness)',
+        name: 'Fraunces (SOFT 55) + Figtree',
+        tone: 'peach',
+        displayFont: "'Fraunces', Georgia, serif",
+        displayExtra: 'font-variation-settings: "SOFT" 55, "WONK" 0; font-weight: 700;',
+        bodyFont: "'Figtree', system-ui, sans-serif",
+        vibe: 'Scandinavian stoneware meets tactile 3D UI. Fraunces’s variable SOFT axis rounds serif terminals into pillowy ceramic curves while Figtree keeps body copy and chips crisp and human.',
+        chips: ['Display: Fraunces Var (SOFT 55)', 'Body: Figtree Var', 'License: SIL OFL'],
+      },
+      {
+        id: 'nunito-family',
+        rank: 'Option 2 · Pure Tactile Rounded (Closest to SF Pro Rounded)',
+        name: 'Nunito + Nunito Sans',
+        tone: 'sage',
+        displayFont: "'Nunito', ui-rounded, sans-serif",
+        displayExtra: 'font-weight: 800;',
+        bodyFont: "'Nunito Sans', system-ui, sans-serif",
+        vibe: 'Seamless cross-platform evolution of GutLog’s SF Pro Rounded. Shared skeleton across rounded display terminals and crisp sans body text — warm, calm, and consistent across iOS, macOS, and Web.',
+        chips: ['Display: Nunito Var', 'Body: Nunito Sans Var', 'License: SIL OFL'],
+      },
+      {
+        id: 'bricolage-dm',
+        rank: 'Option 3 · Modern Sculpted Craft',
+        name: 'Bricolage Grotesque + DM Sans',
+        tone: 'lavender',
+        displayFont: "'Bricolage Grotesque', system-ui, sans-serif",
+        displayExtra: 'font-weight: 700;',
+        bodyFont: "'DM Sans', system-ui, sans-serif",
+        vibe: 'Expressive, chunky ink-trap personality up top anchored by clean geometric-humanist DM Sans underneath. Feels high-craft, indie-studio modern, and never childish.',
+        chips: ['Display: Bricolage Grotesque Var', 'Body: DM Sans Var', 'License: SIL OFL'],
+      },
+      {
+        id: 'rubik-single',
+        rank: 'Option 4 · Soft-Cornered Single Family',
+        name: 'Rubik (Variable)',
+        tone: 'sand',
+        displayFont: "'Rubik', system-ui, sans-serif",
+        displayExtra: 'font-weight: 700;',
+        bodyFont: "'Rubik', system-ui, sans-serif",
+        vibe: 'Subtly rounded corners (rather than full circular terminals) that mirror Hemorphic’s squircle medallions and clay cards. Single-family simplicity with rock-solid small-size legibility.',
+        chips: ['Display + Body: Rubik Var', 'Squircle-matched corners', 'License: SIL OFL'],
+      },
+      {
+        id: 'jakarta-onest',
+        rank: 'Option 5 · Calm Airy Minimalism',
+        name: 'Plus Jakarta Sans + Onest',
+        tone: 'coral',
+        displayFont: "'Plus Jakarta Sans', system-ui, sans-serif",
+        displayExtra: 'font-weight: 800;',
+        bodyFont: "'Onest', system-ui, sans-serif",
+        vibe: 'Crisp, open, modern SaaS & wellness geometry. Lets the pastel 3D clay volume carry the tactile warmth while keeping dense logs, settings, and forms effortlessly scannable.',
+        chips: ['Display: Plus Jakarta Sans Var', 'Body: Onest Var', 'License: SIL OFL'],
+      },
+    ];
+
+    const container = document.getElementById('pairings');
+    const titleInput = document.getElementById('input-title');
+    const bodyInput = document.getElementById('input-body');
+
+    function render() {
+      const sampleTitle = titleInput.value || 'Hemorphic';
+      const sampleBody = bodyInput.value || 'Warm pastel clay surfaces.';
+      container.innerHTML = PAIRINGS.map((p) => `
+        <article class="clay-card pair-card">
+          <div class="pair-header">
+            <div>
+              <div class="clay-eyebrow">${p.rank}</div>
+              <div style="font-size:1.1rem;font-weight:800;margin-top:4px;font-family:${p.displayFont};${p.displayExtra}">
+                ${p.name}
+              </div>
+            </div>
+            <div class="pair-meta">
+              ${p.chips.map((c) => `<span class="pair-badge" style="background:var(--clay-${p.tone}-badge);color:var(--clay-${p.tone}-accent);">${c}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="specimen-grid" style="font-family:${p.bodyFont};">
+            <div class="preview-left">
+              <div class="sample-eyebrow">THURSDAY · DEC 24 · 3 ENTRIES TODAY</div>
+              <h2 class="sample-title" style="font-family:${p.displayFont};${p.displayExtra}">${sampleTitle}</h2>
+              <p class="sample-body">${sampleBody}</p>
+              <p class="sample-sub">${p.vibe}</p>
+            </div>
+
+            <div class="preview-right">
+              <div class="clay-card clay-hero clay-tone-${p.tone} mini-hero">
+                <span class="clay-medallion" style="background:var(--clay-${p.tone}-badge);color:var(--clay-${p.tone}-accent);font-size:1.15rem;">✦</span>
+                <div>
+                  <div class="mini-hero-title" style="font-family:${p.displayFont};${p.displayExtra}">Tap to speak</div>
+                  <div class="mini-hero-sub">Meals, notes &amp; quick reflections</div>
+                </div>
+              </div>
+
+              <div class="clay-inset mini-inset">
+                <span style="color:var(--clay-ink-secondary);">Voice capture · On-device</span>
+                <span class="mono-timer" style="color:var(--clay-${p.tone}-accent);">00:42</span>
+              </div>
+
+              <div class="clay-flow">
+                <span class="tag-chip" style="background:var(--clay-${p.tone}-badge);color:var(--clay-${p.tone}-accent);">oatmeal</span>
+                <span class="tag-chip" style="background:var(--clay-${p.tone}-badge);color:var(--clay-${p.tone}-accent);">coffee</span>
+                <span class="tag-chip" style="background:var(--clay-${p.tone}-badge);color:var(--clay-${p.tone}-accent);">calm</span>
+                <span class="clay-pill clay-status-pill" style="padding:4px 10px;font-size:0.74rem;">
+                  <span class="clay-status-dot"></span>Ready
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('btn-day').addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.getElementById('btn-day').classList.add('active');
+      document.getElementById('btn-night').classList.remove('active');
+    });
+    document.getElementById('btn-night').addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('btn-night').classList.add('active');
+      document.getElementById('btn-day').classList.remove('active');
+    });
+
+    titleInput.addEventListener('input', render);
+    bodyInput.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

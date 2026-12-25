@@ -27,7 +27,7 @@ public struct ClayTagChip: View {
 
         let chipContent = HStack(spacing: 6) {
             Text(label)
-                .font(.caption.weight(.bold))
+                .font(ClayTypography.caption(weight: 700))
                 .lineLimit(1)
 
             if let onRemove {

@@ -12,6 +12,7 @@
     "style-dictionary": "^4.4.0"
   },
   "exports": {
+    "./css/fonts.css": "./dist/css/fonts.css",
     "./css/tokens.css": "./dist/css/tokens.css",
     "./css/hemorphic.css": "./dist/css/hemorphic.css",
     "./tokens.json": "./dist/json/tokens.flat.json"

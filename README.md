@@ -17,6 +17,11 @@ Originally extracted and generalized from the tactile Day/Night pastel Claymorph
 - **Velvety Cocoa-Plum Night Palette** *(never pure `#000000`)*: `#242028 → #1B181F` canvas, `#322D38` raised velvet plum clay, `#25212A` recessed wells, and `#F6F0E7` luminous cream ink.
 - **Automatic Time-of-Day Switching**: `TimeOfDayThemeManager` smoothly transitions between Day (default 6:00 AM–6:59 PM) and Night (7:00 PM–5:59 AM) with configurable schedules and foreground refresh.
 - **Six Semantic Pastel Ramps**: `neutral`, `sand`, `peach`, `sage`, `lavender`, and `coral`, plus semantic status dot tones (`success`, `info`, `warning`, `error`, `idle`).
+- **Signature Artisanal Typography (SIL OFL Variable Fonts, Bundled)**:
+  - **Display & Headings:** **Fraunces** (`SOFT: 55`, `WONK: 0`, optical sizing) — pillowy ceramic serif curves that echo Hemorphic’s matte stoneware aesthetic.
+  - **UI & Body:** **Figtree** — warm, open humanist sans-serif for effortless reading in cards, chips, and inset wells.
+  - **Metrics & Timers:** **JetBrains Mono** — crisp tabular numerals.
+  - Bundled inside the Swift Package (auto-registered via `ClayTypography.registerFonts()`) and available for web via `dist/css/fonts.css`.
 - **Two-Tier 3D Fidelity**:
   - **Tier 1 (Classic Clay)**: 5-layer optical `ClayMaterial` (`fill`, `innerLight`, `innerShade`, `ambientShadow`, `contactShadow`) across `.hero`, `.card`, and `.pill` elevations, plus inverted-polarity `.clayInset` wells.
   - **Tier 2 (Blood 3D SDF Clay)**: OpenPBR-calibrated matte clay recipes (`materials.MatSpec`) and a single-source rounded-box SDF WGSL shader (`blood/clay3d/shader.blood`) with analytic dome normals, Oren–Nayar powdery diffuse lighting, warm subsurface rim wrap, ceramic micro-grain, and concave cavity ambient occlusion — compiled by Blood to **MSL 3.x** (`dist/shaders/clay_surface.raw.metal`) and SwiftUI `[[ stitchable ]]` Metal (`Sources/Hemorphic/Generated/ClaySurface3D.metal`), and verified headlessly pixel-by-pixel on CPU via `shader.Shader.render_cpu()`.
@@ -124,6 +129,7 @@ struct HomeView: View {
 Import the committed zero-dependency CSS files (no Node required to consume):
 
 ```html
+<link rel="stylesheet" href="dist/css/fonts.css" />
 <link rel="stylesheet" href="dist/css/tokens.css" />
 <link rel="stylesheet" href="dist/css/hemorphic.css" />
 ```

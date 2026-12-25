@@ -94,13 +94,13 @@ private struct PlaygroundRootView: View {
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(palette.accent(for: .sand))
                         Text(themeMode == .autoTime ? themeManager.scheduleSummary.uppercased() : (colorScheme == .dark ? "NIGHT · VELVETY COCOA-PLUM" : "DAY · WARM OATMEAL-CREAM"))
-                            .font(.caption.weight(.bold))
+                            .font(ClayTypography.eyebrow())
                             .tracking(ClayTokens.Typography.eyebrowTracking)
                             .foregroundStyle(palette.inkSecondary)
                     }
 
                     Text("Hemorphic Playground")
-                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                        .font(ClayTypography.pageTitle(size: 31))
                         .foregroundStyle(palette.inkPrimary)
                 }
 
@@ -130,7 +130,7 @@ private struct PlaygroundRootView: View {
                         }
                     } label: {
                         Label(tab.rawValue, systemImage: tab.icon)
-                            .font(.footnote.weight(.bold))
+                            .font(ClayTypography.footnote(weight: 700))
                             .foregroundStyle(selected ? palette.canvasTop : palette.inkSecondary)
                             .padding(.horizontal, 15)
                             .padding(.vertical, 9)
@@ -191,7 +191,7 @@ private struct ShowcaseTabView: View {
                     ClaySectionCard("Recessed Inset Well & Scales") {
                         VStack(alignment: .leading, spacing: 18) {
                             TextEditor(text: $note)
-                                .font(.body)
+                                .font(ClayTypography.body(size: 15, weight: 400))
                                 .foregroundStyle(palette.inkPrimary)
                                 .frame(height: 92)
                                 .scrollContentBackground(.hidden)
@@ -236,10 +236,10 @@ private struct ShowcaseTabView: View {
 
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text("\(pressCount)")
-                                        .font(.system(.title2, design: .rounded, weight: .bold).monospacedDigit())
+                                        .font(ClayTypography.mono(size: 22, weight: 700))
                                         .foregroundStyle(palette.inkPrimary)
                                     Text("squish taps")
-                                        .font(.caption)
+                                        .font(ClayTypography.caption(weight: 500))
                                         .foregroundStyle(palette.inkSecondary)
                                 }
                             }
@@ -282,7 +282,7 @@ private struct ShowcaseTabView: View {
                         HStack(spacing: 10) {
                             Image(systemName: "hand.tap.fill")
                             Text("Test Primary Accent Clay CTA")
-                                .font(.system(.headline, design: .rounded, weight: .bold))
+                                .font(ClayTypography.headline(size: 17))
                         }
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -312,10 +312,10 @@ private struct ShowcaseTabView: View {
                 ClayIconMedallion(tone: tone, systemImage: icon, size: 50, cornerRadius: 16)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title)
-                        .font(.system(.headline, design: .rounded, weight: .bold))
+                        .font(ClayTypography.headline(size: 17))
                         .foregroundStyle(palette.inkPrimary)
                     Text(subtitle)
-                        .font(.caption)
+                        .font(ClayTypography.caption(weight: 500))
                         .foregroundStyle(palette.inkSecondary)
                 }
                 Spacer(minLength: 0)
@@ -412,10 +412,10 @@ private struct Lighting3DLabView: View {
                     VStack(spacing: 12) {
                         ClayIconMedallion(tone: selectedTone, systemImage: "square.stack.3d.up.fill", size: 58, cornerRadius: 20)
                         Text("Classic Clay")
-                            .font(.system(.title3, design: .rounded, weight: .bold))
+                            .font(ClayTypography.title3())
                             .foregroundStyle(palette.inkPrimary)
                         Text("Native SwiftUI .shadow(.inner) + dual outer float")
-                            .font(.caption)
+                            .font(ClayTypography.caption(weight: 500))
                             .foregroundStyle(palette.inkSecondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: 190)
@@ -432,10 +432,10 @@ private struct Lighting3DLabView: View {
                     VStack(spacing: 12) {
                         ClayIconMedallion(tone: selectedTone, systemImage: "cube.transparent.fill", size: 58, cornerRadius: 20)
                         Text("Sculpted 3D Clay")
-                            .font(.system(.title3, design: .rounded, weight: .bold))
+                            .font(ClayTypography.title3())
                             .foregroundStyle(palette.inkPrimary)
                         Text("Drag the light pad below to orbit key light")
-                            .font(.caption)
+                            .font(ClayTypography.caption(weight: 500))
                             .foregroundStyle(palette.inkSecondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: 190)
@@ -486,7 +486,7 @@ private struct Lighting3DLabView: View {
                         .clayInset3D(cornerRadius: 20, lighting: customLighting)
 
                         Text("Azimuth \(Int(azimuthDeg))° · Elevation \(Int(elevationDeg))°")
-                            .font(.caption.monospacedDigit())
+                            .font(ClayTypography.mono(size: 12, weight: 600))
                             .foregroundStyle(palette.inkSecondary)
                     }
                 }
@@ -595,11 +595,39 @@ private struct ComponentsTabView: View {
 
 private struct TokensTabView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @State private var frauncesSoftness: Double = Double(ClayTokens.Typography.displaySoftness)
 
     var body: some View {
         let palette = ClayPalette(scheme: colorScheme)
 
         VStack(alignment: .leading, spacing: 22) {
+            ClaySectionCard("Typography · Fraunces (SOFT) + Figtree + JetBrains Mono") {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Warm tactile ceramic clay.")
+                        .font(ClayTypography.display(size: 32, weight: 700, softness: CGFloat(frauncesSoftness)))
+                        .foregroundStyle(palette.inkPrimary)
+
+                    Text("Figtree keeps everyday notes, labels, and recessed text wells open, friendly, and effortless to read across both oatmeal-cream Day and cocoa-plum Night themes.")
+                        .font(ClayTypography.body(size: 15, weight: 400))
+                        .foregroundStyle(palette.inkSecondary)
+
+                    HStack(spacing: 14) {
+                        Text("Fraunces SOFT")
+                            .font(ClayTypography.caption(weight: 700))
+                            .foregroundStyle(palette.inkSecondary)
+                        Slider(value: $frauncesSoftness, in: 0...100)
+                            .tint(palette.accent(for: .peach))
+                        Text("\(Int(frauncesSoftness))")
+                            .font(ClayTypography.mono(size: 13, weight: 700))
+                            .foregroundStyle(palette.accent(for: .peach))
+                            .frame(width: 34, alignment: .trailing)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .clayInset(cornerRadius: 16)
+                }
+            }
+
             ClaySectionCard("Base Canvas, Surfaces & Ink Hierarchy") {
                 HStack(spacing: 14) {
                     swatchTile("canvasTop", color: palette.canvasTop, palette: palette)

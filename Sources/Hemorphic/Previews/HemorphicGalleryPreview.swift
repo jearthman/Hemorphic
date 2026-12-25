@@ -29,7 +29,7 @@ public struct HemorphicGalleryView: View {
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(palette.accent(for: .sand))
                                 Text(colorScheme == .dark ? "NIGHT · VELVET COCOA" : "DAY · OATMEAL CREAM")
-                                    .font(.caption.weight(.bold))
+                                    .font(ClayTypography.eyebrow())
                                     .tracking(ClayTokens.Typography.eyebrowTracking)
                                     .foregroundStyle(palette.inkSecondary)
                             }
@@ -38,7 +38,7 @@ public struct HemorphicGalleryView: View {
                         }
 
                         Text("Hemorphic")
-                            .font(.system(size: ClayTokens.Typography.displaySize, weight: .bold, design: .rounded))
+                            .font(ClayTypography.display())
                             .foregroundStyle(palette.inkPrimary)
                     }
 
@@ -67,10 +67,10 @@ public struct HemorphicGalleryView: View {
 
                         VStack(alignment: .leading, spacing: 4) {
                             Text(use3DShader ? "Tier 2 · Blood 3D SDF Clay" : "Tier 1 · Classic Dual-Shadow Clay")
-                                .font(.system(.headline, design: .rounded, weight: .bold))
+                                .font(ClayTypography.headline())
                                 .foregroundStyle(palette.inkPrimary)
                             Text("Oren–Nayar matte diffuse, subsurface rim warmth & stoneware micro-grain.")
-                                .font(.footnote)
+                                .font(ClayTypography.footnote())
                                 .foregroundStyle(palette.inkSecondary)
                         }
 
@@ -103,13 +103,13 @@ public struct HemorphicGalleryView: View {
                     // Recessed Inset Well
                     VStack(alignment: .leading, spacing: 8) {
                         Text("RECESSED INSET WELL")
-                            .font(.caption.weight(.bold))
+                            .font(ClayTypography.eyebrow())
                             .tracking(ClayTokens.Typography.eyebrowTracking)
                             .foregroundStyle(palette.inkSecondary)
                             .padding(.leading, 6)
 
                         Text(noteText)
-                            .font(.subheadline)
+                            .font(ClayTypography.subheadline(weight: 400))
                             .foregroundStyle(palette.inkPrimary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(16)

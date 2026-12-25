@@ -169,6 +169,7 @@ public struct ClayThemeModifier: ViewModifier {
     public let mode: ClayThemeMode
 
     public init(manager: TimeOfDayThemeManager, mode: ClayThemeMode = .autoTime) {
+        ClayTypography.registerFonts()
         self.manager = manager
         self.mode = mode
     }

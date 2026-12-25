@@ -286,6 +286,11 @@ public enum ClayTokens {
     }
 
     public enum Typography {
+        public static let displayFontFamily: String = "Fraunces"
+        public static let bodyFontFamily: String = "Figtree"
+        public static let monoFontFamily: String = "JetBrains Mono"
+        public static let displaySoftness: CGFloat = 55.0
+        public static let displayWonk: CGFloat = 0.0
         public static let displaySize: CGFloat = 36.0
         public static let pageTitleSize: CGFloat = 32.0
         public static let eyebrowTracking: CGFloat = 0.8

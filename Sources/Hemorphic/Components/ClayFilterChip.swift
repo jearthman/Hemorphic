@@ -58,7 +58,7 @@ public struct ClayFilterChip: View {
 
         Button(action: action) {
             Text(title)
-                .font(.footnote.weight(.bold))
+                .font(ClayTypography.footnote(weight: 700))
                 .foregroundStyle(isSelected ? activeInk : palette.inkSecondary)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 9)
